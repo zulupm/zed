@@ -430,6 +430,9 @@ jobs:
             "PATH=$RunnerDir\.cargo\bin;$env:PATH" `
           >> $env:GITHUB_ENV
 
+      - name: Enable Git long paths
+        run: git config --global core.longpaths true
+
       - name: Checkout repo
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4
         with:
@@ -800,6 +803,8 @@ jobs:
       TIMESTAMP_DIGEST: SHA256
       TIMESTAMP_SERVER: "http://timestamp.acs.microsoft.com"
     steps:
+      - name: Enable Git long paths
+        run: git config --global core.longpaths true
       - name: Checkout repo
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4
         with:
